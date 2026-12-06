@@ -98,7 +98,7 @@ android {
             buildConfigField(
                 "String",
                 "VERSION_NAME",
-                "\"${android.2.3.56.1\"",
+                "\"2.3.56.1\"",
             )
             buildConfigField(
                 "String",
