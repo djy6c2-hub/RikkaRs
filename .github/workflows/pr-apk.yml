@@ -75,23 +75,18 @@ jobs:
             ~/.gradle/wrapper
           key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
 
-      - name: Prepare signing
-        env:
-          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
-          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+      - name: Prepare signing (throwaway keystore, CI only)
         run: |
-          if [ -z "$KEYSTORE_BASE64" ]; then
-            echo "::error::KEYSTORE_BASE64 secret is missing"
-            exit 1
-          fi
-          echo "$KEYSTORE_BASE64" | base64 -d > rikka-arsucar-release.jks
+          keytool -genkeypair -v \
+            -keystore rikka-arsucar-release.jks \
+            -alias rikkars -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass rikkarsci -keypass rikkarsci \
+            -dname "CN=RikkaRs, OU=dev, O=personal, L=CN, ST=CN, C=CN"
           cat >> local.properties << EOF
           storeFile=rikka-arsucar-release.jks
-          storePassword=${KEYSTORE_PASSWORD}
-          keyAlias=${KEY_ALIAS}
-          keyPassword=${KEY_PASSWORD}
+          storePassword=rikkarsci
+          keyAlias=rikkars
+          keyPassword=rikkarsci
           EOF
 
       # prTest：applicationIdSuffix=.pr，与正式版并存，不会覆盖安装
