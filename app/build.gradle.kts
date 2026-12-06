@@ -90,7 +90,7 @@ android {
         create("prTest") {
             initWith(getByName("release"))
             applicationIdSuffix = ".pr"
-            versionName = "2.3.56.1"
+            versionNameSuffix = ".1"
             // 库模块无 prTest variant 时回退到 release
             matchingFallbacks += listOf("release")
             // 桌面显示名区分正式版（Manifest 用 @string/app_name）
